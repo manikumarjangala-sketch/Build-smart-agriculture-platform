@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#184a38" />
+    <title>TerraSense — Smart Agriculture</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="TerraSense home">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="13" fill="#D9ECB5"/>
+            <path d="M11 22.6C16.5 22.5 22 18.9 26.1 11C19.2 11.1 13.8 14.8 11 22.6Z" fill="#184A38"/>
+            <path d="M11.8 27C18.5 27 23.5 24 27.8 18M11.7 24.1C17.6 24.1 22.1 21.1 25.8 15.8" stroke="#184A38" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span>terra<span>sense</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="farm-avatar">GW</span>
+          <div>
+            <strong>Greenwood Farm</strong>
+            <small>12 fields · 248 acres</small>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="#dashboard" data-view="dashboard"><span>▦</span>Overview</a>
+          <a class="nav-item" href="#fields" data-view="fields"><span>▱</span>Fields <b>12</b></a>
+          <a class="nav-item" href="#recommendations" data-view="recommendations"><span>✦</span>AI recommendations <i>3</i></a>
+          <a class="nav-item" href="#analytics" data-view="analytics"><span>⌁</span>Analytics</a>
+          <a class="nav-item" href="#market" data-view="market"><span>◫</span>Market signals</a>
+          <a class="nav-item" href="#activity" data-view="activity"><span>◷</span>Activity log</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-item" href="#settings" data-view="settings"><span>⚙</span>Settings</a>
+          <div class="help-card">
+            <span class="spark">✦</span>
+            <div>
+              <strong>Need a field hand?</strong>
+              <p>Ask Sage, your crop assistant.</p>
+              <button class="text-button" id="openAssistant">Open assistant <span>→</span></button>
+            </div>
+          </div>
+          <div class="user-row">
+            <span class="user-avatar">mk</span>
+            <div><strong>Manikumar</strong><small>Farm manager</small></div>
+            <button class="more-button" aria-label="Account options">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div class="crumb"><span id="viewLabel">Overview</span><span class="slash">/</span><span>Greenwood Farm</span></div>
+          <div class="top-actions">
+            <span class="updated">Last synced <strong>just now</strong></span>
+            <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">♧<b></b></button>
+            <button class="profile-button"><span class="user-avatar">mk</span><span>⌄</span></button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active-view">
+          <div class="hero-heading">
+            <div>
+              <p class="eyebrow">Friday, 28 August</p>
+              <h1>Good morning, Mani <span>✦</span></h1>
+              <p class="subtitle">Here’s how your farm is performing today.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="button button-secondary" id="exportReport">⇩ Export report</button>
+              <button class="button button-primary" id="openAnalysis">✦ Run new analysis</button>
+            </div>
+          </div>
+
+          <section class="weather-banner">
+            <div class="weather-main">
+              <div class="weather-icon">☀</div>
+              <div><span>Weather at Greenwood Farm</span><strong>28° <small>Mostly sunny</small></strong></div>
+            </div>
+            <div class="weather-metrics">
+              <div><span>Rainfall</span><strong>12% <small>next 24h</small></strong></div>
+              <div><span>Humidity</span><strong>54%</strong></div>
+              <div><span>Wind</span><strong>9 <small>km/h SW</small></strong></div>
+            </div>
+            <button class="weather-expand" aria-label="Open detailed forecast">›</button>
+          </section>
+
+          <section class="stats-grid" aria-label="Farm overview statistics">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon green">♧</span><span class="trend positive">↗ 4.2%</span></div>
+              <p>Overall crop health</p><h2>86<span>%</span></h2>
+              <div class="progress"><i style="width:86%"></i></div>
+              <small>Across 12 active fields</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon blue">≋</span><span class="trend positive">↗ 8.6%</span></div>
+              <p>Avg. soil moisture</p><h2>62<span>%</span></h2>
+              <div class="progress blue-progress"><i style="width:62%"></i></div>
+              <small>Ideal range 55–70%</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon orange">◒</span><span class="trend positive">↗ 6.1%</span></div>
+              <p>Harvest forecast</p><h2>25.8<span> t</span></h2>
+              <div class="forecast-row"><span>vs. 24.3t last season</span><strong>+1.5t</strong></div>
+              <small>Projected for this cycle</small>
+            </article>
+            <article class="stat-card action-card">
+              <div class="action-card-copy"><span class="mini-spark">✦</span><p>Grow smarter with Sage</p><small>3 new insights await you</small></div>
+              <button id="sageInsight">View insights <span>→</span></button>
+            </article>
+          </section>
+
+          <section class="content-grid main-grid">
+            <article class="panel field-performance">
+              <div class="panel-header">
+                <div><h2>Field performance</h2><p>Health index across your growing areas</p></div>
+                <button class="field-select">All fields <span>⌄</span></button>
+              </div>
+              <div class="field-list">
+                <div class="field-row">
+                  <div class="field-icon corn">🌾</div><div class="field-name"><strong>North Ridge</strong><span>Maize · 42 acres</span></div>
+                  <div class="row-meter"><i style="width:92%"></i></div><strong class="health healthy">92%</strong><button class="row-arrow" aria-label="View North Ridge">›</button>
+                </div>
+                <div class="field-row">
+                  <div class="field-icon tomato">♧</div><div class="field-name"><strong>Orchard East</strong><span>Tomatoes · 18 acres</span></div>
+                  <div class="row-meter caution-meter"><i style="width:78%"></i></div><strong class="health watch">78%</strong><button class="row-arrow" aria-label="View Orchard East">›</button>
+                </div>
+                <div class="field-row">
+                  <div class="field-icon wheat">✺</div><div class="field-name"><strong>Willow Creek</strong><span>Wheat · 65 acres</span></div>
+                  <div class="row-meter"><i style="width:88%"></i></div><strong class="health healthy">88%</strong><button class="row-arrow" aria-label="View Willow Creek">›</button>
+                </div>
+                <div class="field-row">
+                  <div class="field-icon rice">≋</div><div class="field-name"><strong>South Meadow</strong><span>Rice · 54 acres</span></div>
+                  <div class="row-meter alert-meter"><i style="width:71%"></i></div><strong class="health alert">71%</strong><button class="row-arrow" aria-label="View South Meadow">›</button>
+                </div>
+              </div>
+              <button class="panel-link" data-view-link="fields">View all 12 fields <span>→</span></button>
+            </article>
+
+            <article class="panel ai-panel">
+              <div class="panel-header"><div><p class="eyebrow"><span class="purple-dot"></span> SAGE AI</p><h2>Priority recommendations</h2></div><button class="close-card" id="hideRecs" aria-label="Hide recommendations">×</button></div>
+              <div class="recommendation-list">
+                <div class="recommendation"><span class="rec-icon alert-bg">◒</span><div><h3>Adjust irrigation schedule</h3><p>South Meadow moisture is forecast to drop below 48% in 36h.</p><a href="#fields">Review plan <span>→</span></a></div></div>
+                <div class="recommendation"><span class="rec-icon green-bg">✣</span><div><h3>Scout for early blight</h3><p>Conditions are favorable in Orchard East after recent humidity.</p><a href="#analytics">View risk analysis <span>→</span></a></div></div>
+                <div class="recommendation"><span class="rec-icon purple-bg">⌁</span><div><h3>Strong market window</h3><p>Wheat prices are trending 7.8% above your target threshold.</p><a href="#market">See market signals <span>→</span></a></div></div>
+              </div>
+              <button class="panel-link" data-view-link="recommendations">Explore all recommendations <span>→</span></button>
+            </article>
+          </section>
+
+          <section class="content-grid lower-grid">
+            <article class="panel yield-panel">
+              <div class="panel-header"><div><h2>Yield outlook</h2><p>Seasonal projected harvest</p></div><button class="period-switch">2026 season <span>⌄</span></button></div>
+              <div class="chart-legend"><span><i class="legend-dot actual"></i>Projected yield</span><span><i class="legend-dot typical"></i>Historical average</span><strong>25.8 <small>tonnes</small></strong></div>
+              <div class="chart-wrap">
+                <div class="y-labels"><span>30t</span><span>20t</span><span>10t</span><span>0</span></div>
+                <svg class="yield-chart" viewBox="0 0 620 210" preserveAspectRatio="none" role="img" aria-label="Projected yield rises to 25.8 tonnes by October">
+                  <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5ca775" stop-opacity=".28"/><stop offset="1" stop-color="#5ca775" stop-opacity="0"/></linearGradient></defs>
+                  <path class="grid-line" d="M0 24H620M0 84H620M0 144H620M0 204H620" />
+                  <path class="historical-line" d="M0 178 C70 170, 98 142, 150 146 S235 116, 300 120 S382 92, 450 87 S548 59, 620 51" />
+                  <path class="area-fill" d="M0 181 C70 174, 100 153, 150 159 S235 127, 300 133 S390 84, 450 93 S545 40, 620 26 V204 H0 Z" />
+                  <path class="projected-line" d="M0 181 C70 174, 100 153, 150 159 S235 127, 300 133 S390 84, 450 93 S545 40, 620 26" />
+                  <circle cx="620" cy="26" r="5" class="chart-point" />
+                </svg>
+                <div class="x-labels"><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+              </div>
+            </article>
+            <article class="panel alerts-panel">
+              <div class="panel-header"><div><h2>Attention needed</h2><p>Items that may need a decision</p></div><span class="alert-count">3</span></div>
+              <div class="alert-list">
+                <div class="alert-item"><span class="severity high"></span><div><strong>Moisture deficit forecast</strong><p>South Meadow · action within 36h</p></div><button aria-label="Open moisture deficit alert">›</button></div>
+                <div class="alert-item"><span class="severity medium"></span><div><strong>Pest pressure increased</strong><p>Orchard East · medium probability</p></div><button aria-label="Open pest pressure alert">›</button></div>
+                <div class="alert-item"><span class="severity low"></span><div><strong>Equipment service due</strong><p>Sensor hub 04 · in 5 days</p></div><button aria-label="Open equipment service alert">›</button></div>
+              </div>
+              <button class="panel-link" data-view-link="activity">View activity log <span>→</span></button>
+            </article>
+          </section>
+        </section>
+
+        <section id="fields" class="view simple-view">
+          <div class="view-title"><div><p class="eyebrow">FARM OPERATIONS</p><h1>Your fields</h1><p class="subtitle">Monitor every growing area, sensor, and crop cycle in one place.</p></div><button class="button button-primary" id="addField">+ Add a field</button></div>
+          <div class="fields-overview">
+            <div><strong>12</strong><span>active fields</span></div><div><strong>248</strong><span>total acres</span></div><div><strong>18</strong><span>connected sensors</span></div><div><strong class="healthy">86%</strong><span>avg. health</span></div>
+          </div>
+          <div class="field-table-wrap panel"><table><thead><tr><th>FIELD</th><th>CROP</th><th>AREA</th><th>SOIL MOISTURE</th><th>HEALTH</th><th>LAST READING</th><th></th></tr></thead><tbody id="fieldsTableBody"></tbody></table></div>
+        </section>
+
+        <section id="recommendations" class="view simple-view">
+          <div class="view-title"><div><p class="eyebrow"><span class="purple-dot"></span> SAGE AI</p><h1>Crop intelligence</h1><p class="subtitle">Explainable recommendations based on your field conditions and market signals.</p></div><button class="button button-primary" id="openAnalysisSecondary">✦ Analyze a field</button></div>
+          <div class="intelligence-layout">
+            <article class="recommendation-highlight"><div class="highlight-copy"><span class="ai-chip">✦ HIGH CONFIDENCE</span><h2>Consider chickpea<br />for North Basin.</h2><p>Its drought tolerance and current soil profile point to a strong post-harvest rotation opportunity.</p><button class="button light-button" id="openAnalysisTertiary">Explore recommendation <span>→</span></button></div><div class="crop-orbit"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="crop-emoji">🌱</span><small>92% match</small></div></article>
+            <div class="confidence-panel panel"><div class="panel-header"><div><h2>What informed this</h2><p>Transparent recommendation factors</p></div></div><div class="factor"><span>Soil suitability</span><div><i style="width:94%"></i></div><strong>94%</strong></div><div class="factor"><span>Forecast alignment</span><div><i style="width:89%"></i></div><strong>89%</strong></div><div class="factor"><span>Market opportunity</span><div><i style="width:84%"></i></div><strong>84%</strong></div><div class="factor"><span>Rotation benefit</span><div><i style="width:91%"></i></div><strong>91%</strong></div></div>
+          </div>
+          <section class="three-recs" id="recommendationCards"></section>
+        </section>
+
+        <section id="analytics" class="view simple-view">
+          <div class="view-title"><div><p class="eyebrow">PREDICTIVE ANALYTICS</p><h1>Season intelligence</h1><p class="subtitle">Forecasts that turn farm conditions into clearer next decisions.</p></div><button class="button button-secondary" id="downloadAnalytics">⇩ Download data</button></div>
+          <div class="analytics-grid"><article class="panel large-kpi"><p>Forecasted yield</p><h2>25.8 <span>tonnes</span></h2><span class="trend positive">↗ 6.1% vs. last season</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article><article class="panel large-kpi"><p>Disease risk index</p><h2>Low <span>18 / 100</span></h2><span class="trend positive">↓ 9 points this week</span><div class="risk-scale"><i></i></div></article><article class="panel large-kpi"><p>Irrigation efficiency</p><h2>91<span>%</span></h2><span class="trend positive">↗ 4.8% from automation</span><div class="efficiency-circle">91</div></article></div>
+          <article class="panel disease-panel"><div class="panel-header"><div><h2>Disease risk by field</h2><p>Based on crop imagery, weather conditions, and field history</p></div><button class="period-switch">Next 7 days <span>⌄</span></button></div><div class="risk-rows"><div><span>Orchard East</span><i style="width:64%"></i><b class="watch">Moderate</b></div><div><span>South Meadow</span><i style="width:35%"></i><b class="healthy">Low</b></div><div><span>North Ridge</span><i style="width:22%"></i><b class="healthy">Low</b></div><div><span>Willow Creek</span><i style="width:18%"></i><b class="healthy">Low</b></div></div></article>
+        </section>
+
+        <section id="market" class="view simple-view">
+          <div class="view-title"><div><p class="eyebrow">MARKET WATCH</p><h1>Market signals</h1><p class="subtitle">Track price movements and plan sales around stronger windows.</p></div><button class="button button-secondary" id="createAlert">+ Create price alert</button></div>
+          <div class="market-grid" id="marketCards"></div>
+        </section>
+
+        <section id="activity" class="view simple-view"><div class="view-title"><div><p class="eyebrow">FARM HISTORY</p><h1>Activity log</h1><p class="subtitle">A complete record of farm operations, data updates, and AI insights.</p></div></div><article class="panel timeline" id="activityTimeline"></article></section>
+        <section id="settings" class="view simple-view"><div class="view-title"><div><p class="eyebrow">WORKSPACE</p><h1>Settings</h1><p class="subtitle">Control data sources, alert rules, and your farm profile.</p></div></div><div class="settings-grid"><article class="panel setting-card"><span>◉</span><div><h2>Data sources</h2><p>8 sensor feeds and 3 external APIs are connected.</p><button class="panel-link">Manage connections →</button></div></article><article class="panel setting-card"><span>♧</span><div><h2>Notifications</h2><p>Get relevant field changes where you work.</p><button class="panel-link">Configure alerts →</button></div></article><article class="panel setting-card"><span>♙</span><div><h2>Team access</h2><p>4 people can access Greenwood Farm.</p><button class="panel-link">Manage team →</button></div></article></div></section>
+      </main>
+    </div>
+
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="assistant-drawer" id="assistantDrawer" aria-hidden="true">
+      <div class="drawer-head"><div><span class="ai-chip">✦ SAGE AI</span><h2>Your field assistant</h2></div><button class="close-card" data-close-drawer>×</button></div>
+      <div class="sage-message"><span>✦</span><p>Hi Maria. I’ve reviewed fresh sensor readings and today’s forecast. South Meadow’s moisture trend needs attention first.</p></div>
+      <div class="suggested-prompts"><button>What should I do today?</button><button>Explain my yield forecast</button><button>Recommend a crop rotation</button></div>
+      <form class="sage-input" id="sageForm"><input id="sageQuestion" placeholder="Ask about your farm…" autocomplete="off" /><button aria-label="Send question">↑</button></form>
+    </aside>
+
+    <div class="modal" id="analysisModal" role="dialog" aria-modal="true" aria-labelledby="analysisTitle">
+      <div class="modal-card"><button class="modal-close" data-close-modal aria-label="Close analysis">×</button><span class="ai-chip">✦ SAGE AI ANALYSIS</span><h2 id="analysisTitle">Find the best next crop</h2><p>Enter field conditions to generate an explainable recommendation. This demo runs locally and mimics an AI decision service.</p><form id="analysisForm"><div class="form-grid"><label>Field<select id="analysisField"><option>North Basin</option><option>South Meadow</option><option>Orchard East</option></select></label><label>Soil type<select id="soilType"><option>Loamy</option><option>Clay</option><option>Sandy</option></select></label><label>Soil moisture<input id="soilMoisture" type="number" value="57" min="0" max="100" /><small>%</small></label><label>Nitrogen level<select id="nitrogen"><option>Medium</option><option>Low</option><option>High</option></select></label><label>Expected rainfall<select id="rainfall"><option>Moderate</option><option>Low</option><option>High</option></select></label><label>Planting window<select id="planting"><option>September–October</option><option>November–December</option><option>January–February</option></select></label></div><button class="button button-primary full-button" type="submit">✦ Generate recommendation</button></form><div class="analysis-result" id="analysisResult" hidden></div></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

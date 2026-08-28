@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#184a38" />
+    <title>Sign in — TerraSense</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="story" aria-label="TerraSense introduction">
+        <a class="login-brand" href="index.html" aria-label="TerraSense dashboard">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="13" fill="#D9ECB5"/><path d="M11 22.6C16.5 22.5 22 18.9 26.1 11C19.2 11.1 13.8 14.8 11 22.6Z" fill="#184A38"/><path d="M11.8 27C18.5 27 23.5 24 27.8 18M11.7 24.1C17.6 24.1 22.1 21.1 25.8 15.8" stroke="#184A38" stroke-width="2.1" stroke-linecap="round"/></svg>
+          <span>terra<span>sense</span></span>
+        </a>
+        <div class="story-copy"><span class="tag">PRECISION FARMING, MADE SIMPLE</span><h1>Every acre.<br />A clearer decision.</h1><p>Bring soil, crops, weather, and market signals into one intelligent farming workspace.</p></div>
+        <div class="metrics"><div><strong>248</strong><span>acres managed</span></div><div><strong>18</strong><span>live sensor feeds</span></div><div><strong>86%</strong><span>crop health index</span></div></div>
+      </section>
+      <section class="login-panel">
+        <div class="login-card">
+          <a class="mobile-brand" href="index.html"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="13" fill="#D9ECB5"/><path d="M11 22.6C16.5 22.5 22 18.9 26.1 11C19.2 11.1 13.8 14.8 11 22.6Z" fill="#184A38"/><path d="M11.8 27C18.5 27 23.5 24 27.8 18M11.7 24.1C17.6 24.1 22.1 21.1 25.8 15.8" stroke="#184A38" stroke-width="2.1" stroke-linecap="round"/></svg><span>terra<span>sense</span></span></a>
+          <h1>Welcome back, Mani</h1><p class="intro">Sign in to monitor your farm and make today’s next decision.</p>
+          <form id="loginForm" novalidate>
+            <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@farm.com" required /></label>
+            <label>Password<div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="4" /><button id="togglePassword" type="button">Show</button></div></label>
+            <div class="form-row"><label class="remember"><input type="checkbox" checked />Remember me</label><button class="text-link" type="button" id="resetLink">Forgot password?</button></div>
+            <p class="error" id="loginError" role="alert"></p><button class="submit" type="submit">Sign in to TerraSense <span>→</span></button>
+          </form>
+          <div class="divider">OR</div><button class="sso" id="ssoButton" type="button"><b>G</b>Continue with Google</button>
+          <p class="demo-note">Demo access: use any valid email and a password with 4 or more characters.</p><p class="footer-note">© 2026 TerraSense · Secure farm intelligence</p>
+        </div>
+      </section>
+    </main>
+    <script src="login.js"></script>
+  </body>
+</html>
